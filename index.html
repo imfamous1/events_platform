@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventFlow Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/variables.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/layout.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <link rel="stylesheet" href="./src/styles/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#">EventFlow</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        <nav class="nav-links" id="navLinks">
+          <a href="#events">Browse Events</a>
+          <a href="#how">How It Works</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#testimonials">Testimonials</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-ghost">Sign In</button>
+          <button class="btn btn-primary">Create Event</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section">
+        <div class="container hero-grid">
+          <div>
+            <span class="badge">Over 5,000+ Events Listed</span>
+            <h1>Experience Unforgettable Events</h1>
+            <p>
+              Discover handpicked workshops, conferences, and festivals tailored to your interests.
+              Join thousands of creators and attendees today.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gradient" href="#events">Browse Events</a>
+              <a class="btn btn-outline" href="#how">How It Works</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="./assets/images/stitch/image-02.jpg" alt="Event spotlight" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Featured Experiences</h2>
+            <p>Handpicked for exceptional quality and impact.</p>
+          </div>
+          <div class="featured-grid">
+            <article class="card feature-main">
+              <div class="content">
+                <span class="chip">Festival</span>
+                <h3>Harmony City Music 2024</h3>
+                <p>Three days of pure musical bliss featuring international artists across five stages.</p>
+              </div>
+            </article>
+            <article class="card feature-side">
+              <img src="./assets/images/stitch/image-11.jpg" alt="Artisan Pastry Class" />
+              <h4>Artisan Pastry Class</h4>
+              <p>Parisian Boulangerie Series</p>
+            </article>
+            <article class="card feature-side">
+              <img src="./assets/images/stitch/image-01.jpg" alt="SaaS Founders Meetup" />
+              <h4>SaaS Founders Meetup</h4>
+              <p>Tech Hub • San Francisco</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="events">
+        <div class="container">
+          <div class="section-head filters-head">
+            <h2>Explore Upcoming Events</h2>
+            <form class="filters" id="filtersForm">
+              <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="workshop">Workshops</option>
+                <option value="conference">Conferences</option>
+                <option value="festival">Festivals</option>
+              </select>
+              <select id="formatFilter">
+                <option value="all">All Formats</option>
+                <option value="in-person">In-Person</option>
+                <option value="virtual">Virtual</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+            </form>
+          </div>
+
+          <div class="events-grid" id="eventsGrid">
+            <article class="event-card" data-event-id="creative-leadership-summit" data-category="conference" data-format="in-person">
+              <img src="./assets/images/stitch/image-06.jpg" alt="Creative Leadership Summit" />
+              <span class="event-label">In-Person</span>
+              <h3>Creative Leadership Summit</h3>
+              <p>Learn from industry veterans about managing creative teams and driving innovation.</p>
+              <button class="link-btn">Register</button>
+            </article>
+            <article class="event-card" data-event-id="global-saas-expo" data-category="conference" data-format="virtual">
+              <img src="./assets/images/stitch/image-03.jpg" alt="Global SaaS Expo" />
+              <span class="event-label">Virtual</span>
+              <h3>Global SaaS Expo</h3>
+              <p>Workshops on scaling, fundraising, and product-market fit with global founders.</p>
+              <button class="link-btn">Register</button>
+            </article>
+            <article class="event-card" data-event-id="product-design-jam" data-category="workshop" data-format="hybrid">
+              <img src="./assets/images/stitch/image-07.jpg" alt="Product Design Jam" />
+              <span class="event-label">Hybrid</span>
+              <h3>Product Design Jam</h3>
+              <p>A high-intensity challenge where teams solve real-world problems in 48 hours.</p>
+              <button class="link-btn">Register</button>
+            </article>
+            <article class="event-card" data-event-id="harmony-weekend-festival" data-category="festival" data-format="in-person">
+              <img src="./assets/images/stitch/image-10.jpg" alt="Harmony Weekend Festival" />
+              <span class="event-label">In-Person</span>
+              <h3>Harmony Weekend Festival</h3>
+              <p>Music, community, and workshops with creators from around the world.</p>
+              <button class="link-btn">Register</button>
+            </article>
+          </div>
+          <p class="empty-state hidden" id="emptyState">No Events Found. Try adjusting your filters.</p>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head center">
+            <h2>Your Journey to Discovery</h2>
+            <p>Registration simplified. Focus on the experience.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><h3>Choose</h3><p>Browse curated world-class events based on your passions.</p></article>
+            <article class="step-card"><h3>Register</h3><p>Secure your spot in seconds with a fast and reliable flow.</p></article>
+            <article class="step-card"><h3>Attend</h3><p>Get your digital pass and prepare for a memorable experience.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benefits" id="benefits">
+        <div class="container two-col">
+          <div>
+            <h2>Why Creators and Attendees Choose EventFlow</h2>
+            <ul class="benefits-list">
+              <li><strong>Instant Registration</strong><span>One-click checkout and digital ticketing.</span></li>
+              <li><strong>Curated Selection</strong><span>Only premium events that pass quality review.</span></li>
+              <li><strong>Mobile Optimized</strong><span>Manage tickets and schedules from anywhere.</span></li>
+            </ul>
+          </div>
+          <div class="glass-card">
+            <img src="./assets/images/stitch/image-05.jpg" alt="EventFlow mobile app" />
+            <p>Built for modern event teams with conversion-first UX and a clear user journey.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="testimonials">
+        <div class="container">
+          <div class="section-head center">
+            <h2>Loved by the Community</h2>
+            <p>4.9/5 Based on 2k+ reviews</p>
+          </div>
+          <div class="quotes-grid">
+            <blockquote class="quote">
+              <p>"Registration is seamless and the selection is incredible."</p>
+              <div class="quote-author">
+                <img src="./assets/images/stitch/image-08.jpg" alt="Sarah Jenkins" />
+                <span>Sarah Jenkins</span>
+              </div>
+            </blockquote>
+            <blockquote class="quote">
+              <p>"I've seen a 30% increase in registrations since switching."</p>
+              <div class="quote-author">
+                <img src="./assets/images/stitch/image-04.jpg" alt="David Chen" />
+                <span>David Chen</span>
+              </div>
+            </blockquote>
+            <blockquote class="quote">
+              <p>"Checking into events is effortless with the QR system."</p>
+              <div class="quote-author">
+                <img src="./assets/images/stitch/image-09.jpg" alt="Marcus Thorne" />
+                <span>Marcus Thorne</span>
+              </div>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta">
+            <h2>Ready to create your next memory?</h2>
+            <p>Join the platform for unforgettable experiences.</p>
+            <div class="hero-actions">
+              <button class="btn btn-light">Explore Events</button>
+              <button class="btn btn-outline-light">Host an Event</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="brand">EventFlow</p>
+          <p>Engineering modern event experiences for creators and attendees worldwide.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <a href="#">Browse Events</a>
+          <a href="#">Pricing</a>
+          <a href="#">Integrations</a>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <a href="#">Support Center</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-overlay hidden" id="registrationModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="registrationTitle">
+        <button class="modal-close" id="registrationModalClose" aria-label="Close registration form">&times;</button>
+        <h2 id="registrationTitle">Register for event</h2>
+        <p class="modal-subtitle" id="registrationEventLabel">Selected event</p>
+        <form id="registrationForm" novalidate>
+          <input type="hidden" id="eventIdInput" name="eventId" />
+          <label class="field-label" for="nameInput">Name</label>
+          <input class="field-input" id="nameInput" name="name" type="text" autocomplete="name" required />
+
+          <label class="field-label" for="emailInput">Email</label>
+          <input class="field-input" id="emailInput" name="email" type="email" autocomplete="email" required />
+
+          <label class="field-label" for="phoneInput">Phone</label>
+          <input class="field-input" id="phoneInput" name="phone" type="tel" autocomplete="tel" required />
+
+          <p class="form-message hidden" id="registrationMessage" aria-live="polite"></p>
+          <button class="btn btn-primary modal-submit" type="submit">Submit registration</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>

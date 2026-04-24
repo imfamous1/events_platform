@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EventFlow - Experience Unforgettable Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "tertiary": "#00628d",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#fcfcff",
+                      "on-secondary-container": "#fffbff",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f8f9fa",
+                      "surface-container-high": "#e7e8e9",
+                      "primary": "#4648d4",
+                      "on-surface": "#191c1d",
+                      "tertiary-fixed": "#c9e6ff",
+                      "surface-container-low": "#f3f4f5",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#07006c",
+                      "on-surface-variant": "#464554",
+                      "on-primary-container": "#fffbff",
+                      "outline": "#767586",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-container": "#007cb1",
+                      "primary-fixed": "#e1e0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#c7c4d7",
+                      "primary-container": "#6063ee",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "surface-container": "#edeeef",
+                      "surface-dim": "#d9dadb",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9fa",
+                      "secondary": "#8127cf",
+                      "inverse-surface": "#2e3132",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "inverse-primary": "#c0c1ff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface-variant": "#e1e3e4",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "secondary-container": "#9c48ea",
+                      "surface": "#f8f9fa",
+                      "secondary-fixed": "#f0dbff",
+                      "on-background": "#191c1d",
+                      "surface-tint": "#494bd6",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "on-tertiary-fixed": "#001e2f",
+                      "on-secondary-fixed": "#2c0051"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "16px",
+                      "xl": "24px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin": "32px",
+                      "container-max": "1200px",
+                      "unit": "4px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #e1e0ff 0%, #f8f9fa 50%);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #4648d4 0%, #8127cf 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-sm">
+<div class="flex justify-between items-center h-16 px-6 md:px-12 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-gray-900 dark:text-white tracking-tighter">EventFlow</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-['Inter'] text-sm font-medium tracking-tight text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 pb-1" href="#">Browse Events</a>
+<a class="font-['Inter'] text-sm font-medium tracking-tight text-gray-600 dark:text-gray-400 hover:text-indigo-500 transition-all duration-200" href="#">How it Works</a>
+<a class="font-['Inter'] text-sm font-medium tracking-tight text-gray-600 dark:text-gray-400 hover:text-indigo-500 transition-all duration-200" href="#">Benefits</a>
+<a class="font-['Inter'] text-sm font-medium tracking-tight text-gray-600 dark:text-gray-400 hover:text-indigo-500 transition-all duration-200" href="#">Testimonials</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 rounded-full border-outline-variant bg-surface-container-low text-sm focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="Search events..." type="text"/>
+</div>
+<button class="px-4 py-2 font-['Inter'] text-sm font-medium tracking-tight text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200 rounded-lg">Sign In</button>
+<button class="scale-95 active:scale-90 transition-transform bg-primary-container text-white px-5 py-2 rounded-lg font-['Inter'] text-sm font-medium tracking-tight shadow-md hover:shadow-lg">Create Event</button>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative overflow-hidden hero-gradient py-24 md:py-32">
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+<div class="max-w-2xl">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm mb-6">Over 5,000+ Events Listed</span>
+<h1 class="font-headline-xl text-on-surface mb-6">Experience Unforgettable Events</h1>
+<p class="text-body-lg text-on-surface-variant mb-10">Discover handpicked workshops, conferences, and festivals tailored to your interests. Join thousands of creators and attendees today.</p>
+<div class="flex flex-wrap gap-4">
+<button class="primary-gradient text-white px-8 py-4 rounded-lg font-label-sm shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
+                            Browse Events <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-white border-1.5 border-outline-variant text-on-surface px-8 py-4 rounded-lg font-label-sm hover:bg-surface-container-low transition-colors">
+                            How it Works
+                        </button>
+</div>
+</div>
+<div class="relative">
+<div class="relative z-10 rounded-xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+<img alt="Event spotlight" class="w-full h-auto object-cover" data-alt="vibrant indoor tech conference with diverse audience engaged in a keynote presentation under cinematic purple stage lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ6JoBXw0ZfoQQwo-1_w4ruzknxRQjdFPnYICqo5_VMURTF1Le8KHtRzUfSZgP3ewC2eeMbHFxU1Xj5hpI0tjLF-o4od_Zo91qRJ8IIkNeVljUi6NUTnFt7KrmllTycvilrO1ADGk6Xz9jT5m6S40Q4pfsEdtF9TguD5_omU8HN7aOVO5IMH1xpkDqTNPflOsptOcvEb58gxGyNQnhvUT_hwrVQUb5XFz4qa3UWZOAv8GO22RlRMUwrSvO03TdfAH-AXwZlAyWQYM"/>
+</div>
+<div class="absolute -bottom-6 -left-6 z-20 glass-card p-6 rounded-lg shadow-lg max-w-[200px]">
+<p class="font-label-sm text-primary mb-1">Upcoming Peak</p>
+<p class="font-headline-md">Oct 24</p>
+<p class="text-xs text-on-surface-variant">Annual Design Summit</p>
+</div>
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-secondary/10 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+<!-- Featured Events (Bento Style) -->
+<section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg mb-2">Featured Experiences</h2>
+<p class="text-on-surface-variant">Handpicked for exceptional quality and impact.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+<!-- Large Card -->
+<div class="md:col-span-7 relative group rounded-lg overflow-hidden shadow-sm">
+<img alt="Music Festival" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="large outdoor music festival crowd with colorful lights and stage in the background at twilight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq6Vb1d4zrCua93jIj1ZKavezBanY8BLcf3tcQj4goXW7Jk540USIF0CmX4GCjoYW4vRjkOrN9tE4lrEmW7sS6Y7nGZt4Oim8zI3mVD3X48rdf9Cja1TPNPmHOLtZxe_aj4Ovtr1DfPWqc8f-jXjo-dLsGYGYEmc5QjANyzdRgfJqiQjDl-gcmeN-xjr-Tu_nregDRmmWSjwuNhS8Yo0dSXop49Ttg0yjBexSS5Mqi_OwMQnW_zvdyvARwNFuf2MgnRgWBeOZ9t_E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="bg-indigo-500 text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block">Festival</span>
+<h3 class="font-headline-xl text-white mb-2">Harmony City Music 2024</h3>
+<p class="text-white/80 max-w-md mb-6">Three days of pure musical bliss featuring international artists and local sensations across five stages.</p>
+<button class="bg-white text-on-surface px-6 py-3 rounded-lg font-label-sm hover:bg-primary-fixed transition-colors">Register Now</button>
+</div>
+</div>
+<!-- Small Grid Side -->
+<div class="md:col-span-5 grid grid-rows-2 gap-6">
+<div class="relative group rounded-lg overflow-hidden shadow-sm">
+<img alt="Cooking Workshop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="modern kitchen workshop with group of people learning to cook under warm focused task lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu6E1XOTKEY-vVqPR6_NEKI6uCLiLFH8LlGtimKik2zkD6ms_jyAY0fEXw1YJSRtBViMaWepTGavTjS1JPo8sQPQWAUvYAwpWnUHMl-P0M1Ep4ctW1K-fjopmnuFgxVbLN9v1o_llH47ZS2uUC1APKv9SrGAWdGm1RXgSGcTqa6XbS1s8ERVp5kUlSvpB83RJWB1KBi_H_XeTIHWDh7UfgdZfytCnnr08bQusBAsXe0irpRtLyqMz8VvxoTMi8yP5_P_HmXhzo3j8"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-6">
+<h4 class="font-headline-md text-white">Artisan Pastry Class</h4>
+<p class="text-white/70 text-sm">Parisian Boulangerie Series</p>
+</div>
+</div>
+<div class="relative group rounded-lg overflow-hidden shadow-sm">
+<img alt="Networking" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="corporate boardroom setup with elegant table and minimalist office interior for professional networking" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHq5delZjLam2t2EBwatUeKsY0_skwCv5DMxylMWp34fzKM6gwJ0vsddbR17m9SZUDhsPwj6HDZiP7rkA_hJ3oeKgA0LJ3LroqsFUwoupqQ2PvI_ZrVLAsmvxUOpamoNv4iEqRJkGETd-rwdUDjCIn9sxUMreszM317_frQXliw8kN0H2KCkg2Q5Sj9_EwABinzAiH4KtUk7yDoTFoT4MyAL1ms_K5JN4cvD1yZhq5VyIrMH0jFD-GXhgdOTqV2SKCaZiMScDayJE"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-6">
+<h4 class="font-headline-md text-white">SaaS Founders Meetup</h4>
+<p class="text-white/70 text-sm">Tech Hub • San Francisco</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Filterable Event Grid -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
+<h2 class="font-headline-lg">Explore Upcoming Events</h2>
+<div class="flex flex-wrap gap-3">
+<select class="rounded-full border-outline-variant text-sm py-2 px-4 focus:ring-primary">
+<option>All Categories</option>
+<option>Workshops</option>
+<option>Conferences</option>
+<option>Festivals</option>
+</select>
+<select class="rounded-full border-outline-variant text-sm py-2 px-4 focus:ring-primary">
+<option>Date: Soonest</option>
+<option>This Weekend</option>
+<option>Next Month</option>
+</select>
+<select class="rounded-full border-outline-variant text-sm py-2 px-4 focus:ring-primary">
+<option>All Formats</option>
+<option>In-Person</option>
+<option>Virtual</option>
+<option>Hybrid</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Event Card 1 -->
+<div class="bg-white rounded-lg overflow-hidden border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Event" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="professional workspace with laptop and coffee cup on wooden table symbolizing productivity and work-life balance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBomPbpjyF5UbjEblAdV8VPiOmHCIPLKVsXy0F9J4p5bdtPZaQW-ET7KFHL1FV-rlSjCvFhiE1B3bTKm3zMB08fBXAvy0xgZ3vAF3roOfGH9RfuMNEDHntelwMO0mWnrCMzAPdiu3ZArWhSTH3zSxqbI3bCJDMrw9acOHjZUybSBJINLUuFPCMUVfFaQsbFwyO-0DlVswKbVKRG7MsJr_FX26x3_So-Q3wfQgxTEbHRtSs5-gCE7cVkl9Z-KNcGZNOxeQy7UsLQiHA"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-primary">In-Person</span>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-primary font-label-sm mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                                Nov 12, 2024 • 10:00 AM
+                            </div>
+<h3 class="font-headline-md mb-3 text-on-surface">Creative Leadership Summit</h3>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Learn from industry veterans about managing creative teams and driving innovation in the digital age.</p>
+<div class="flex items-center justify-between pt-6 border-t border-gray-100">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                    Downtown Arts District
+                                </div>
+<button class="text-primary font-label-sm hover:underline">Register</button>
+</div>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="bg-white rounded-lg overflow-hidden border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Event" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="collaboration scene with group of diverse professionals brainstorming around a laptop in a modern bright office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASjMzwIu7pZnQO8Y3N6Vq3JaapznOCUrsoO5ngfYbMSK8sw7pQVW_cOdXcZinabMFklzTLViqLKvHg_a_90R4MidUdDe4LEac5A6Ca1URr3ZGzbP3UlnPVsSnjG2s1NJHW7mtmbkMs1fCFnM-RUm3n4uYacc5W2whhrtw06jwa7Jhp_I6RIIAD4XG5Y1RIUvmMLHhYZEvEgDWcDxTfSbwU7eVL8WmO121DnQWdiRXroqpp_OyLWLf9PHvEMm3J3LgQtCDB64mli34"/>
+<span class="absolute top-4 left-4 bg-secondary-container text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Virtual</span>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-primary font-label-sm mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                                Nov 15, 2024 • 2:00 PM
+                            </div>
+<h3 class="font-headline-md mb-3 text-on-surface">Global SaaS Expo</h3>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Connect with software founders worldwide. Featuring workshops on scaling, fundraising, and product-market fit.</p>
+<div class="flex items-center justify-between pt-6 border-t border-gray-100">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="videocam">videocam</span>
+                                    Zoom Webinar
+                                </div>
+<button class="text-primary font-label-sm hover:underline">Register</button>
+</div>
+</div>
+</div>
+<!-- Event Card 3 -->
+<div class="bg-white rounded-lg overflow-hidden border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] transition-all group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Event" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="overhead view of creative team meeting with colorful sticky notes on table and hands pointing to sketches" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0t_rpTqSZQ_7c724y-Q7A90YUxg6nLoGo9aGpdHGxWhPYxGQE6gy3eoeHXjGQCweTYIXmHzBQuDBNMNBCR2dYsmIS1NqDtfEYjeG0T3LqOmOH6sEHAAQ78TdXv-zmCw7f_BKon1uKRbQ8Mtp2SZ1qapt0lf5UQ9Qah7zdHZ7QC-hBUxepi0TTNeMTuwuSUfurv-wXEkinVhk2nkByrP6-UyDYapYURZr0J88cmxbrtfyo6_O-j2QOJjM-xhq7RonxTBQ9_f7G30M"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-primary">Hybrid</span>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-primary font-label-sm mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                                Nov 18, 2024 • 9:00 AM
+                            </div>
+<h3 class="font-headline-md mb-3 text-on-surface">Product Design Jam</h3>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">A high-intensity design competition where teams solve real-world problems in 48 hours.</p>
+<div class="flex items-center justify-between pt-6 border-t border-gray-100">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                    Innovation Lab
+                                </div>
+<button class="text-primary font-label-sm hover:underline">Register</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Skeleton States Placeholder (Hidden by default, shown for loading demo) -->
+<div class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+<div class="bg-surface-container-low rounded-lg p-6 animate-pulse">
+<div class="h-40 bg-surface-container rounded-lg mb-4"></div>
+<div class="h-4 w-1/4 bg-surface-container rounded mb-2"></div>
+<div class="h-6 w-3/4 bg-surface-container rounded mb-4"></div>
+<div class="h-4 w-full bg-surface-container rounded mb-6"></div>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant">
+<div class="h-4 w-1/3 bg-surface-container rounded"></div>
+<div class="h-4 w-1/4 bg-surface-container rounded"></div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden) -->
+<div class="hidden flex flex-col items-center justify-center py-24 text-center">
+<span class="material-symbols-outlined text-6xl text-outline-variant mb-4" data-icon="event_busy">event_busy</span>
+<h3 class="font-headline-md mb-2">No Events Found</h3>
+<p class="text-on-surface-variant mb-8">Try adjusting your filters or search terms.</p>
+<button class="text-primary font-label-sm border border-primary px-6 py-2 rounded-lg">Clear All Filters</button>
+</div>
+<div class="mt-16 text-center">
+<button class="bg-surface-container border border-outline-variant px-10 py-3 rounded-lg font-label-sm hover:bg-surface-container-high transition-colors">Load More Events</button>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg mb-4">Your Journey to Discovery</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Registration simplified. We've removed the friction so you can focus on the experience.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-12 relative">
+<!-- Connective Line -->
+<div class="hidden md:block absolute top-1/2 left-1/4 right-1/4 h-0.5 bg-dashed border-t-2 border-dashed border-outline-variant -translate-y-12"></div>
+<div class="text-center relative z-10 group">
+<div class="w-20 h-20 primary-gradient rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="search">search</span>
+</div>
+<h4 class="font-headline-md mb-3">Choose</h4>
+<p class="text-on-surface-variant">Browse through our curated collection of world-class events based on your passions.</p>
+</div>
+<div class="text-center relative z-10 group">
+<div class="w-20 h-20 primary-gradient rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="app_registration">app_registration</span>
+</div>
+<h4 class="font-headline-md mb-3">Register</h4>
+<p class="text-on-surface-variant">Secure your spot in seconds with our lightning-fast, secure checkout process.</p>
+</div>
+<div class="text-center relative z-10 group">
+<div class="w-20 h-20 primary-gradient rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="celebration">celebration</span>
+</div>
+<h4 class="font-headline-md mb-3">Attend</h4>
+<p class="text-on-surface-variant">Get your digital pass instantly and prepare for an unforgettable real-world experience.</p>
+</div>
+</div>
+</section>
+<!-- Why Choose Us / Benefits -->
+<section class="py-24 bg-primary-fixed text-on-primary-fixed overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg mb-8">Why Creators and Attendees Choose EventFlow</h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h5 class="font-headline-md text-lg mb-1">Instant Registration</h5>
+<p class="text-on-primary-fixed-variant">One-click checkout and automated digital ticketing sent straight to your wallet.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<div>
+<h5 class="font-headline-md text-lg mb-1">Curated Selection</h5>
+<p class="text-on-primary-fixed-variant">Every event is vetted for quality, ensuring you only spend your time on premium experiences.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+</div>
+<div>
+<h5 class="font-headline-md text-lg mb-1">Mobile Optimized</h5>
+<p class="text-on-primary-fixed-variant">Manage your tickets, view schedules, and network with other attendees on the go.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-8 shadow-2xl">
+<img alt="Mobile App" class="rounded-lg shadow-inner" data-alt="high-quality smartphone screen showing a sleek event ticketing app interface in a person's hand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEPk_XpqioiFlVlL6aECeZpkPd7mecYhjm-wyB6mtFpcoPu95Y1aIPnt_mpRPCkmlk1Rz9bq-15uovnaqQGpCmzlh9e3yRSYKYpw_mB_T1gylJzcbrFo4KTCPvrtNabd3_wrYiHb_PuB9sHaXq8ik_PI-6oM-NmPDseA3GDnQ6lQis3DWTMVI1x-RLyLoYwHBDxS_c_SAHkV0Q6-1p1BP9RacpeeSzfszbCkO6DK7ROy8N2mxzDcSuC3f0ezQL0kSgsUlTVWNiR1s"/>
+</div>
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-on-secondary-fixed-variant rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg mb-4">Loved by the Community</h2>
+<div class="flex justify-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface-variant mt-2 font-label-sm uppercase tracking-widest">4.9/5 Based on 2k+ Reviews</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-surface-container-low p-8 rounded-lg border border-outline-variant">
+<p class="text-body-md italic mb-6">"EventFlow made finding weekend activities so much easier. The registration is seamless and the selection is incredible."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User" data-alt="portrait of a smiling young woman with natural lighting and soft background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs56U6qbQs5Q9rlAlg-eGFQQd8FjHHqMwZoUso94t_w3UUAiuz84cyREvzomoftXHfaGVH_7gqA6bi8HaR3kpSTTZ7-s_VGcwl244DQmiQp_j42sL46gOhnEl24fu3sPGv_DLJaWz9qjdN-6KwDZ2TI_I2PKRN7Drg0VWx8apMWEtWk1lkKH90yhglVi9laSIVD0rBLZEepJLxHULe-3xL9gJFS0x9GALmKqj7CNokBjM-DnPmUJaAJhgC7blIsTpfHPwc__twBGU"/>
+</div>
+<div>
+<p class="font-label-sm">Sarah Jenkins</p>
+<p class="text-xs text-on-surface-variant">Marketing Director</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-lg border border-outline-variant">
+<p class="text-body-md italic mb-6">"As an event creator, the tools provided are top-notch. I've seen a 30% increase in registrations since switching."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User" data-alt="portrait of a professional man in a tailored suit with a warm confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUkZYX9E2HqC8qP4oCbeVMCMtlt2297Py8CD4NUyrUjK7G6T0qIax8SyMw-ro40jP84TXB5dJLKz0w2lVktnpsWzNfmd43bsp0_KhBu7UBx-LF_5epSbroHl3e3E0-4zeijODoMiZC0nejR1v_dY0pFiZGakxMVJolq8pCeoPDNVZLtPMXerp8K7Z1tnM-zSvkLALTpt7KVyHCmp8OOCUnw1LcWCIZdmsSV_El-PeT2OOKVm1v1ZYRBDZ0iWJqtm_X3w4IXSjbOoQ"/>
+</div>
+<div>
+<p class="font-label-sm">David Chen</p>
+<p class="text-xs text-on-surface-variant">Conference Organizer</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-lg border border-outline-variant">
+<p class="text-body-md italic mb-6">"The mobile app experience is the best I've used. Checking into events is effortless with the QR system."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User" data-alt="close-up portrait of a man with spectacles looking thoughtfully towards the camera in an urban setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdYNl1YyIw0R8y00f6MEtHELiOMtQxO6AEMoRy3x_x7rrPuUCZv_a6vn9WvEi7wrk1ua5GC6wWc8n8p58qJFH4PhxT-oUXch4FkJvpGIMqHI7DlHgQf_9aVDjRlZFdaG2_LQWXFIv91cNe7xqSOUgA5Fj0UzAIAqEd2iNP6qwHHGuN_LCcDYcejscH3qYY5VIDmoz3wEAzZunsfm27Ghh3lNT-LzF66ZbcDgWLM5kqWgULDl5KI55EE-RQ4jXjrep5GhZWysj3b8g"/>
+</div>
+<div>
+<p class="font-label-sm">Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant">Attendee</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 max-w-7xl mx-auto px-6 md:px-12">
+<div class="primary-gradient rounded-xl p-12 text-center text-white relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-headline-xl mb-6">Ready to create your next memory?</h2>
+<p class="text-body-lg text-white/90 mb-10 max-w-2xl mx-auto">Join the premier platform for unforgettable experiences. Whether you're hosting or attending, we've got you covered.</p>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="bg-white text-primary px-8 py-4 rounded-lg font-label-sm shadow-lg hover:scale-105 transition-transform">Explore Events</button>
+<button class="bg-white/20 backdrop-blur-md text-white border border-white/40 px-8 py-4 rounded-lg font-label-sm hover:bg-white/30 transition-colors">Host an Event</button>
+</div>
+</div>
+<!-- Abstract BG elements -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 py-16 px-6 md:px-12 w-full max-w-7xl mx-auto">
+<div class="flex flex-col gap-6">
+<span class="text-lg font-bold text-gray-900 dark:text-white">EventFlow</span>
+<p class="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 leading-relaxed">
+                    Engineering modern event experiences for creators and attendees worldwide. Discover the future of gatherings.
+                </p>
+<div class="flex gap-4">
+<a class="text-gray-400 hover:text-indigo-600 transition-colors" href="#"><span class="material-symbols-outlined" data-icon="facebook">social_leaderboard</span></a>
+<a class="text-gray-400 hover:text-indigo-600 transition-colors" href="#"><span class="material-symbols-outlined" data-icon="camera">camera</span></a>
+<a class="text-gray-400 hover:text-indigo-600 transition-colors" href="#"><span class="material-symbols-outlined" data-icon="linked_camera">linked_camera</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-['Inter'] text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-6">Platform</h4>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Browse Events</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Pricing</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Integrations</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">API Docs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-['Inter'] text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-6">Resources</h4>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Support Center</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a></li>
+<li><a class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-80 hover:opacity-100" href="#">Cookie Settings</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-['Inter'] text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mb-6">Newsletter</h4>
+<p class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-4 opacity-80">Get the latest event drops in your inbox.</p>
+<form class="flex gap-2">
+<input class="bg-white border border-gray-200 rounded-lg text-xs p-2 focus:ring-primary outline-none flex-grow" placeholder="Email" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg"><span class="material-symbols-outlined text-sm" data-icon="send">send</span></button>
+</form>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-800 py-8 px-6 md:px-12 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-['Inter'] text-xs uppercase tracking-widest text-gray-500 dark:text-gray-500">© 2024 EventFlow Platform. Engineering modern event experiences.</p>
+<div class="flex gap-6">
+<span class="font-['Inter'] text-xs uppercase tracking-widest text-gray-400">English (US)</span>
+<span class="font-['Inter'] text-xs uppercase tracking-widest text-gray-400">USD ($)</span>
+</div>
+</div>
+</footer>
+</body></html>
